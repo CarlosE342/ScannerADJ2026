@@ -1,0 +1,1 @@
+# ScannerADJ2026
