@@ -1,102 +1,286 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Control Logístico - II ADJ 2026</title>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Escáner II ADJ 2026</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --primary: #1a4b84;
-      --text: #1f2937;
-      --muted: #6b7280;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
       --ok-bg: #dcfce7;
-      --ok-border: #16a34a;
-      --ok-text: #14532d;
+      --ok-text: #166534;
+      --ok-border: #86efac;
       --warn-bg: #fef3c7;
-      --warn-border: #d97706;
-      --warn-text: #78350f;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
       --err-bg: #fee2e2;
-      --err-border: #dc2626;
-      --err-text: #7f1d1d;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
     }
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); }
-    .container { max-width: 480px; margin: 0 auto; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
 
-    header { text-align: center; margin-bottom: 12px; }
-    header h1 { font-size: 1.15rem; margin: 0; color: var(--primary); }
-    header p { font-size: 0.8rem; margin: 2px 0 0; color: var(--muted); }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
 
     .card {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
-    select, input {
-      width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid #d1d5db;
-      font-size: 0.95rem; font-weight: 600; background: #fff; color: var(--text);
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    #reader { width: 100%; border-radius: 12px; overflow: hidden; background: #111; min-height: 240px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    #panelContadorSub {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 12px;
+    }
+    #resumenNumeros {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    #listaSubBadges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .badge.done {
+      background: #bbf7d0;
+      color: #166534;
+    }
+
+    #reader {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+      min-height: 220px;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
 
     .status-box {
       display: none;
       border-radius: 12px;
-      padding: 14px;
-      border-left: 6px solid;
-      margin-top: 12px;
-      animation: fadeIn 0.2s ease;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
     }
-    .status-box.EXITO { display: block; background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .status-box.DUPLICADO { display: block; background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
-    .status-box.NO_APLICA, .status-box.ERROR { display: block; background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
-    .status-box.PROCESANDO { display: block; background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
-
-    .status-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
-    .status-msg { font-size: 0.88rem; line-height: 1.35; }
-
-    .btn {
-      width: 100%; padding: 12px; border: none; border-radius: 10px;
-      font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 10px;
+    .status-box h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-secondary { background: #e5e7eb; color: #374151; }
-
-    .search-results { max-height: 200px; overflow-y: auto; margin-top: 8px; }
-    .search-item {
-      padding: 10px; border-bottom: 1px solid #eee; display: flex;
-      justify-content: space-between; align-items: center; gap: 8px;
+    .status-box p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
     }
-    .search-item small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .status-box.ok {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+    .status-box.warn {
+      display: block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+    .status-box.err {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+    .status-box.loading {
+      display: block;
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #7dd3fc;
+    }
+
+    .search-results {
+      margin-top: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .result-info strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .result-info span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
     .btn-mini {
-      background: var(--primary); color: #fff; border: none; border-radius: 8px;
-      padding: 8px 12px; font-weight: 600; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
     }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .btn-mini:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>II Asamblea Departamental de Juventudes</h1>
-      <p>Control de Alimentación, Hospedaje y Transporte</p>
+      <h1>Control de Entregas • II ADJ 2026</h1>
+      <p>Escáner QR y entrega en bloque por subregión</p>
     </header>
 
+    <!-- Controles de Día, Servicio y Modo -->
     <div class="card">
       <div class="grid-2">
         <div>
-          <label for="diaEvento">Día del Evento</label>
-          <select id="diaEvento" onchange="actualizarServicios()">
+          <label for="diaEvento">Día del evento</label>
+          <select id="diaEvento" onchange="alCambiarFiltro()">
             <option value="16 de diciembre">16 de diciembre</option>
             <option value="17 de diciembre" selected>17 de diciembre</option>
             <option value="18 de diciembre">18 de diciembre</option>
@@ -104,184 +288,260 @@
           </select>
         </div>
         <div>
-          <label for="servicio">Servicio Activo</label>
-          <select id="servicio"></select>
+          <label for="servicioActivo">Servicio activo</label>
+          <select id="servicioActivo" onchange="alCambiarFiltro()">
+            <option value="Desayuno" selected>Desayuno</option>
+            <option value="Almuerzo">Almuerzo</option>
+            <option value="Cena">Cena</option>
+            <option value="Hospedaje">Hospedaje</option>
+            <option value="Salida Transporte">Salida Transporte</option>
+          </select>
         </div>
       </div>
+
+      <div class="mode-switch">
+        <button id="btnModoInd" class="mode-btn active" onclick="setModo('INDIVIDUAL')">Individual</button>
+        <button id="btnModoSub" class="mode-btn" onclick="setModo('SUBREGION')">Por Subregión</button>
+      </div>
+
+      <div id="panelContadorSub">
+        <div id="resumenNumeros">Cargando contador...</div>
+        <div id="listaSubBadges"></div>
+      </div>
     </div>
 
+    <!-- Resultado del último escaneo -->
+    <div id="estadoBox" class="status-box" role="status" aria-live="polite">
+      <h3 id="estadoTitulo"></h3>
+      <p id="estadoMensaje"></p>
+    </div>
+
+    <!-- Cámara QR -->
     <div class="card">
       <div id="reader"></div>
-      <div id="statusBox" class="status-box">
-        <div id="statusTitle" class="status-title"></div>
-        <div id="statusMsg" class="status-msg"></div>
-      </div>
-      <button id="btnToggleCam" class="btn btn-secondary" onclick="alternarCamara()">Pausar Cámara</button>
+      <button id="btnToggleCam" class="btn-primary" onclick="toggleCamara()">Iniciar cámara</button>
     </div>
 
+    <!-- Respaldo Manual -->
     <div class="card">
-      <label for="busquedaManual">Respaldo Manual (Documento o Nombre)</label>
-      <input type="text" id="busquedaManual" placeholder="Escribe cédula o nombre..." oninput="filtrarAsistentes()">
+      <label for="busquedaManual">Respaldo manual (nombre, cédula, código CDJ/INV/DEL o municipio)</label>
+      <input id="busquedaManual" type="text" placeholder="Ej: Gina, CDJ11, DEL01, 1083..." oninput="filtrarManual()" />
       <div id="resultadosManual" class="search-results"></div>
     </div>
   </div>
 
   <script>
-    // URL de tu Web App de Google Apps Script
-    const API_URL = "https://script.google.com/macros/s/AKfycbwqncsXQPJgKhap5IFfJpYH3slPWDmRvKXNxV1pCFl4SpRV0ePggQgDIu_uYpWKQf5Afw/exec";
+    // IMPORTANTE: Reemplaza esta URL por tu enlace /exec de Google Apps Script
+    const API_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT_EXEC';
 
-    const SERVICIOS_POR_DIA = {
-      '16 de diciembre': ['Cena', 'Hospedaje'],
-      '17 de diciembre': ['Desayuno', 'Almuerzo', 'Cena', 'Hospedaje'],
-      '18 de diciembre': ['Desayuno', 'Almuerzo', 'Cena', 'Hospedaje'],
-      '19 de diciembre': ['Desayuno', 'Salida Transporte']
-    };
-
+    let modoActual = 'INDIVIDUAL';
+    let asistentes = [];
     let html5QrCode = null;
     let camaraActiva = false;
-    let bloqueado = false;
+    let procesando = false;
     let ultimoCodigo = '';
-    let tiempoUltimoEscaneo = 0;
-    let listaAsistentes = [];
+    let ultimoTiempo = 0;
 
-    window.onload = () => {
-      actualizarServicios();
-      iniciarEscaner();
+    document.addEventListener('DOMContentLoaded', () => {
       cargarAsistentes();
-    };
+    });
 
-    function actualizarServicios() {
-      const dia = document.getElementById('diaEvento').value;
-      const selectServicio = document.getElementById('servicio');
-      const opciones = SERVICIOS_POR_DIA[dia] || [];
-      selectServicio.innerHTML = opciones.map(op => `<option value="${op}">${op}</option>`).join('');
+    function setModo(nuevo) {
+      modoActual = nuevo;
+      document.getElementById('btnModoInd').classList.toggle('active', nuevo === 'INDIVIDUAL');
+      document.getElementById('btnModoSub').classList.toggle('active', nuevo === 'SUBREGION');
+      document.getElementById('panelContadorSub').style.display = (nuevo === 'SUBREGION') ? 'block' : 'none';
+      if (nuevo === 'SUBREGION') {
+        cargarContadorSubregiones();
+      }
+      ocultarEstado();
+    }
+
+    function alCambiarFiltro() {
+      if (modoActual === 'SUBREGION') {
+        cargarContadorSubregiones();
+      }
+    }
+
+    function mostrarEstado(tipo, titulo, mensaje) {
+      const box = document.getElementById('estadoBox');
+      box.className = `status-box ${tipo}`;
+      document.getElementById('estadoTitulo').textContent = titulo;
+      document.getElementById('estadoMensaje').textContent = mensaje;
+    }
+
+    function ocultarEstado() {
+      const box = document.getElementById('estadoBox');
+      box.className = 'status-box';
     }
 
     async function cargarAsistentes() {
       try {
         const res = await fetch(API_URL);
         const data = await res.json();
-        if (data && data.asistentes) {
-          listaAsistentes = data.asistentes;
+        if (data && data.ok && Array.isArray(data.asistentes)) {
+          asistentes = data.asistentes;
         }
-      } catch (e) {
-        console.warn('No se precargó lista manual:', e);
-      }
-    }
-
-    async function iniciarEscaner() {
-      const btn = document.getElementById('btnToggleCam');
-      try {
-        if (!html5QrCode) {
-          html5QrCode = new Html5Qrcode("reader");
-        }
-        const config = { fps: 12, qrbox: { width: 220, height: 220 } };
-        await html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess);
-        camaraActiva = true;
-        btn.textContent = 'Pausar Cámara';
-        btn.className = 'btn btn-secondary';
       } catch (err) {
-        camaraActiva = false;
-        btn.textContent = 'Activar Cámara';
-        btn.className = 'btn btn-primary';
-        mostrarEstado('ERROR', 'Permiso de cámara requerido', 'Toca "Activar Cámara" y acepta el permiso del navegador.');
+        console.error('Error cargando asistentes:', err);
       }
     }
 
-    async function alternarCamara() {
-      const btn = document.getElementById('btnToggleCam');
-      if (camaraActiva && html5QrCode) {
-        await html5QrCode.stop();
-        camaraActiva = false;
-        btn.textContent = 'Activar Cámara';
-        btn.className = 'btn btn-primary';
-      } else {
-        await iniciarEscaner();
+    async function cargarContadorSubregiones() {
+      const dia = document.getElementById('diaEvento').value;
+      const servicio = document.getElementById('servicioActivo').value;
+      const resumenEl = document.getElementById('resumenNumeros');
+      const badgesEl = document.getElementById('listaSubBadges');
+
+      resumenEl.textContent = 'Actualizando contador...';
+      try {
+        const url = `${API_URL}?accion=resumen_subregiones&dia=${encodeURIComponent(dia)}&servicio=${encodeURIComponent(servicio)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.ok) {
+          resumenEl.textContent = data.error || 'Servicio no habilitado por subregión.';
+          badgesEl.innerHTML = '';
+          return;
+        }
+        renderizarResumen(data);
+      } catch (err) {
+        resumenEl.textContent = 'No se pudo cargar el contador.';
+        badgesEl.innerHTML = '';
       }
     }
 
-    function onScanSuccess(decodedText) {
+    function renderizarResumen(data) {
+      document.getElementById('resumenNumeros').textContent =
+        `Entregadas: ${data.entregadas}/${data.totalRaciones} raciones • Faltan: ${data.pendientes} (${data.subPendientes} subregiones pendientes)`;
+
+      document.getElementById('listaSubBadges').innerHTML = data.detalle.map(s =>
+        `<span class="badge ${s.listo ? 'done' : ''}" title="${s.registro || 'Pendiente'}">${s.subregion} (${s.total})${s.listo ? ' ✓' : ''}</span>`
+      ).join('');
+    }
+
+    async function registrarCodigo(codigoRaw) {
+      if (procesando) return;
+      const codigo = String(codigoRaw || '').trim();
+      if (!codigo) return;
+
       const ahora = Date.now();
-      if (bloqueado || (decodedText === ultimoCodigo && (ahora - tiempoUltimoEscaneo) < 3500)) {
+      if (codigo === ultimoCodigo && (ahora - ultimoTiempo) < 3500) {
         return;
       }
-      ultimoCodigo = decodedText;
-      tiempoUltimoEscaneo = ahora;
-      procesarDocumento(decodedText);
-    }
 
-    async function procesarDocumento(documento) {
-      bloqueado = true;
-      const dia = document.getElementById('diaEvento').value;
-      const servicio = document.getElementById('servicio').value;
+      procesando = true;
+      ultimoCodigo = codigo;
+      ultimoTiempo = ahora;
 
-      mostrarEstado('PROCESANDO', 'Validando registro...', `Consultando documento ${documento}`);
+      const diaEvento = document.getElementById('diaEvento').value;
+      const servicio = document.getElementById('servicioActivo').value;
+
+      mostrarEstado('loading', 'Registrando...', `Procesando código ${codigo}`);
 
       try {
-        const response = await fetch(API_URL, {
+        // Se envía como text/plain para evitar bloqueos CORS en Google Apps Script
+        const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            documento: documento,
-            diaEvento: dia,
-            servicio: servicio
+            modo: modoActual,
+            documento: codigo,
+            diaEvento,
+            servicio
           })
         });
 
-        const res = await response.json();
-        mostrarEstado(res.estado, res.titulo, res.mensaje);
-        reproducirSonido(res.estado === 'EXITO');
+        const data = await res.json();
+
+        if (data.estado === 'EXITO') {
+          mostrarEstado('ok', data.titulo, data.mensaje);
+          if (navigator.vibrate) navigator.vibrate(120);
+        } else if (data.estado === 'DUPLICADO') {
+          mostrarEstado('warn', data.titulo, data.mensaje);
+          if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+        } else {
+          mostrarEstado('err', data.titulo || 'Error', data.mensaje || 'No se pudo registrar.');
+        }
+
+        if (data.resumen && data.resumen.ok) {
+          renderizarResumen(data.resumen);
+        } else if (modoActual === 'SUBREGION') {
+          cargarContadorSubregiones();
+        }
       } catch (err) {
-        mostrarEstado('ERROR', 'Error de red', 'Verifica tu conexión a internet e intenta de nuevo.');
-        reproducirSonido(false);
+        mostrarEstado('err', 'Error de conexión', 'No se pudo conectar con el servidor. Verifica tu internet y la URL de Apps Script.');
       } finally {
-        bloqueado = false;
+        procesando = false;
       }
     }
 
-    function mostrarEstado(tipo, titulo, mensaje) {
-      const box = document.getElementById('statusBox');
-      box.style.display = 'block';
-      box.className = `status-box ${tipo}`;
-      document.getElementById('statusTitle').textContent = titulo;
-      document.getElementById('statusMsg').textContent = mensaje;
-    }
+    async function toggleCamara() {
+      const btn = document.getElementById('btnToggleCam');
+      if (!html5QrCode) {
+        html5QrCode = new Html5Qrcode('reader');
+      }
 
- function filtrarAsistentes() {
-      const q = document.getElementById('busquedaManual').value.toLowerCase().trim();
-      const contenedor = document.getElementById('resultadosManual');
-      if (q.length < 3) {
-        contenedor.innerHTML = '';
+      if (camaraActiva) {
+        try {
+          await html5QrCode.stop();
+          camaraActiva = false;
+          btn.textContent = 'Iniciar cámara';
+          btn.className = 'btn-primary';
+        } catch (err) {
+          console.error(err);
+        }
         return;
       }
-      const coincidencias = listaAsistentes
-        .filter(a => a.documento.toLowerCase().includes(q) || a.nombre.toLowerCase().includes(q))
-        .slice(0, 8);
 
-      contenedor.innerHTML = coincidencias.map(a => `
-        <div class="search-item">
-          <div>
-            <strong>${a.nombre}</strong>
-            <small>ID: ${a.documento} • ${a.municipio ? a.municipio + ' • ' : ''}${a.subregion}</small>
-          </div>
-          <button class="btn-mini" onclick="procesarDocumento('${a.documento}')">Registrar</button>
-        </div>
-      `).join('');
+      try {
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 230, height: 230 } },
+          (decodedText) => registrarCodigo(decodedText),
+          () => {}
+        );
+        camaraActiva = true;
+        btn.textContent = 'Detener cámara';
+        btn.className = 'btn-secondary';
+      } catch (err) {
+        mostrarEstado('err', 'Cámara no disponible', 'Otorga permiso de cámara en tu navegador o usa el respaldo manual.');
+      }
     }
 
-    function reproducirSonido(exito) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.value = exito ? 880 : 240;
-        osc.type = exito ? 'sine' : 'sawtooth';
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        osc.start();
-        osc.stop(ctx.currentTime + (exito ? 0.15 : 0.35));
-      } catch (e) {}
+    function filtrarManual() {
+      const q = document.getElementById('busquedaManual').value.trim().toLowerCase();
+      const cont = document.getElementById('resultadosManual');
+      if (q.length < 2) {
+        cont.innerHTML = '';
+        return;
+      }
+
+      const coincidencias = asistentes.filter(a =>
+        a.documento.toLowerCase().includes(q) ||
+        a.nombre.toLowerCase().includes(q) ||
+        a.municipio.toLowerCase().includes(q) ||
+        a.subregion.toLowerCase().includes(q)
+      ).slice(0, 12);
+
+      if (coincidencias.length === 0) {
+        cont.innerHTML = '<div style="font-size:12px; color:#64748b; padding:6px 2px;">Sin coincidencias.</div>';
+        return;
+      }
+
+      cont.innerHTML = coincidencias.map(a => {
+        const ubic = a.municipio ? `${a.municipio} • ${a.subregion}` : a.subregion;
+        const docEsc = a.documento.replace(/'/g, "\\'");
+        return `
+          <div class="result-item">
+            <div class="result-info">
+              <strong>${a.nombre}</strong>
+              <span>${a.documento} • ${ubic}</span>
+            </div>
+            <button class="btn-mini" onclick="registrarCodigo('${docEsc}')">Registrar</button>
+          </div>
+        `;
+      }).join('');
     }
   </script>
 </body>
