@@ -247,7 +247,7 @@
       document.getElementById('statusMsg').textContent = mensaje;
     }
 
-    function filtrarAsistentes() {
+ function filtrarAsistentes() {
       const q = document.getElementById('busquedaManual').value.toLowerCase().trim();
       const contenedor = document.getElementById('resultadosManual');
       if (q.length < 3) {
@@ -255,14 +255,14 @@
         return;
       }
       const coincidencias = listaAsistentes
-        .filter(a => a.documento.includes(q) || a.nombre.toLowerCase().includes(q))
+        .filter(a => a.documento.toLowerCase().includes(q) || a.nombre.toLowerCase().includes(q))
         .slice(0, 8);
 
       contenedor.innerHTML = coincidencias.map(a => `
         <div class="search-item">
           <div>
             <strong>${a.nombre}</strong>
-            <small>Doc: ${a.documento} • ${a.municipio}</small>
+            <small>ID: ${a.documento} • ${a.municipio ? a.municipio + ' • ' : ''}${a.subregion}</small>
           </div>
           <button class="btn-mini" onclick="procesarDocumento('${a.documento}')">Registrar</button>
         </div>
