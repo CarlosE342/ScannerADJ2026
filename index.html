@@ -280,7 +280,7 @@
       <div class="grid-2">
         <div>
           <label for="diaEvento">Día del evento</label>
-          <select id="diaEvento" onchange="alCambiarFiltro()">
+          <select id="diaEvento" onchange="actualizarServiciosPorDia(); alCambiarFiltro();">
             <option value="16 de diciembre">16 de diciembre</option>
             <option value="17 de diciembre" selected>17 de diciembre</option>
             <option value="18 de diciembre">18 de diciembre</option>
@@ -294,7 +294,6 @@
             <option value="Almuerzo">Almuerzo</option>
             <option value="Cena">Cena</option>
             <option value="Hospedaje">Hospedaje</option>
-            <option value="Salida Transporte">Salida Transporte</option>
           </select>
         </div>
       </div>
@@ -333,6 +332,13 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwqncsXQPJgKhap5IFfJpYH3slPWDmRvKXNxV1pCFl4SpRV0ePggQgDIu_uYpWKQf5Afw/exec';
 
+    const SERVICIOS_POR_DIA = {
+      '16 de diciembre': ['Cena', 'Hospedaje'],
+      '17 de diciembre': ['Desayuno', 'Almuerzo', 'Cena', 'Hospedaje'],
+      '18 de diciembre': ['Desayuno', 'Almuerzo', 'Cena', 'Hospedaje'],
+      '19 de diciembre': ['Desayuno', 'Salida Transporte']
+    };
+
     let modoActual = 'INDIVIDUAL';
     let asistentes = [];
     let html5QrCode = null;
@@ -342,8 +348,24 @@
     let ultimoTiempo = 0;
 
     document.addEventListener('DOMContentLoaded', () => {
+      actualizarServiciosPorDia('Desayuno');
       cargarAsistentes();
     });
+
+    function actualizarServiciosPorDia(servicioPreferido = null) {
+      const dia = document.getElementById('diaEvento').value;
+      const selectServicio = document.getElementById('servicioActivo');
+      const servicioActual = servicioPreferido || selectServicio.value;
+      const permitidos = SERVICIOS_POR_DIA[dia] || [];
+
+      selectServicio.innerHTML = permitidos
+        .map(s => `<option value="${s}">${s}</option>`)
+        .join('');
+
+      if (permitidos.includes(servicioActual)) {
+        selectServicio.value = servicioActual;
+      }
+    }
 
     function setModo(nuevo) {
       modoActual = nuevo;
