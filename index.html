@@ -35,15 +35,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-    }
+    .container { max-width: 480px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
+    header { text-align: center; margin-bottom: 16px; }
     header h1 {
       margin: 0;
       font-size: 20px;
@@ -51,11 +45,7 @@
       letter-spacing: -0.02em;
       color: var(--primary);
     }
-    header p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
     .card {
       background: var(--card);
@@ -66,11 +56,7 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     label {
       display: block;
@@ -91,9 +77,7 @@
       outline: none;
       transition: border-color 0.15s ease;
     }
-    select:focus, input[type="text"]:focus {
-      border-color: var(--primary);
-    }
+    select:focus, input[type="text"]:focus { border-color: var(--primary); }
 
     .mode-switch {
       display: flex;
@@ -121,7 +105,7 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
 
-    #panelContadorSub {
+    #panelResumen {
       display: none;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -133,25 +117,98 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
+      line-height: 1.4;
     }
-    #listaSubBadges {
+    .hint { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .resumen-extras {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
     }
+    #listaSubBadges { display: flex; flex-wrap: wrap; gap: 5px; }
+
     .badge {
       font-size: 11px;
       font-weight: 600;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 6px;
+      border: 1px solid transparent;
       background: #e2e8f0;
       color: #334155;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
     }
-    .badge.done {
-      background: #bbf7d0;
-      color: #166534;
+    .badge:active { transform: scale(0.97); }
+    .badge.done { background: #bbf7d0; color: #166534; }
+    .badge.inv { background: #dbeafe; color: #1e40af; }
+    .badge.ext { background: #fef3c7; color: #92400e; }
+    .badge.selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+
+    #detalleSubregion {
+      display: none;
+      margin-top: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
     }
+    .detalle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detalle-header strong { font-size: 13px; color: var(--primary); }
+    .btn-cerrar {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .sub-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    .sub-tab {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-tab.active-faltan { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .sub-tab.active-entreg { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .lista-personas {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .persona-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .persona-info strong { display: block; font-size: 12px; color: var(--text); }
+    .persona-info span { display: block; font-size: 11px; color: var(--muted); }
+    .empty-msg { font-size: 12px; color: var(--muted); padding: 8px 2px; text-align: center; }
 
     #reader {
       width: 100%;
@@ -171,15 +228,9 @@
       margin-top: 10px;
       transition: background 0.15s ease;
     }
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
 
     .status-box {
       display: none;
@@ -188,40 +239,12 @@
       margin-bottom: 12px;
       border: 1px solid transparent;
     }
-    .status-box h3 {
-      margin: 0 0 4px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .status-box p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    .status-box.ok {
-      display: block;
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: var(--ok-border);
-    }
-    .status-box.warn {
-      display: block;
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: var(--warn-border);
-    }
-    .status-box.err {
-      display: block;
-      background: var(--err-bg);
-      color: var(--err-text);
-      border-color: var(--err-border);
-    }
-    .status-box.loading {
-      display: block;
-      background: #e0f2fe;
-      color: #075985;
-      border-color: #7dd3fc;
-    }
+    .status-box h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+    .status-box p { margin: 0; font-size: 13px; line-height: 1.4; }
+    .status-box.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .status-box.warn { display: block; background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .status-box.err { display: block; background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+    .status-box.loading { display: block; background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
 
     .search-results {
       margin-top: 8px;
@@ -241,41 +264,40 @@
       border-radius: 10px;
       background: #fff;
     }
-    .result-info strong {
-      display: block;
-      font-size: 13px;
-      color: var(--text);
-    }
-    .result-info span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .result-info strong { display: block; font-size: 13px; color: var(--text); }
+    .result-info span { display: block; font-size: 11px; color: var(--muted); }
     .btn-mini {
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 7px 11px;
-      border-radius: 8px;
+      padding: 6px 10px;
+      border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-mini:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .btn-mini:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    details summary {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
     }
+    details summary::-webkit-details-marker { display: none; }
+    .extra-form { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Control de Entregas • II ADJ 2026</h1>
-      <p>Escáner QR y entrega en bloque por subregión</p>
+      <p>Escáner QR individual y resumen por subregión</p>
     </header>
 
-    <!-- Controles de Día, Servicio y Modo -->
+    <!-- Filtros y pestañas -->
     <div class="card">
       <div class="grid-2">
         <div>
@@ -299,13 +321,29 @@
       </div>
 
       <div class="mode-switch">
-        <button id="btnModoInd" class="mode-btn active" onclick="setModo('INDIVIDUAL')">Individual</button>
-        <button id="btnModoSub" class="mode-btn" onclick="setModo('SUBREGION')">Por Subregión</button>
+        <button id="btnModoEsc" class="mode-btn active" onclick="setVista('ESCANER')">Escáner</button>
+        <button id="btnModoRes" class="mode-btn" onclick="setVista('RESUMEN')">Resumen</button>
       </div>
 
-      <div id="panelContadorSub">
-        <div id="resumenNumeros">Cargando contador...</div>
+      <div id="panelResumen">
+        <div id="resumenNumeros">Cargando resumen...</div>
+        <div class="hint">Toca una subregión para ver quién ya recibió y quién falta.</div>
+        <div id="resumenExtras" class="resumen-extras"></div>
         <div id="listaSubBadges"></div>
+
+        <div id="detalleSubregion">
+          <div class="detalle-header">
+            <strong id="detalleTitulo">Subregión</strong>
+            <button class="btn-cerrar" onclick="cerrarDetalle()">✕</button>
+          </div>
+          <div class="sub-tabs">
+            <button id="tabFaltan" class="sub-tab active-faltan" onclick="setTabDetalle('FALTAN')">Faltan</button>
+            <button id="tabEntregados" class="sub-tab" onclick="setTabDetalle('ENTREGADOS')">Entregados</button>
+          </div>
+          <div id="listaPersonasDetalle" class="lista-personas"></div>
+        </div>
+
+        <button class="btn-secondary" style="margin-top:10px; padding:8px; font-size:12px;" onclick="cargarResumen()">Actualizar conteo</button>
       </div>
     </div>
 
@@ -324,8 +362,30 @@
     <!-- Respaldo Manual -->
     <div class="card">
       <label for="busquedaManual">Respaldo manual (nombre, cédula, código CDJ/INV/DEL o municipio)</label>
-      <input id="busquedaManual" type="text" placeholder="Ej: Gina, CDJ11, DEL01, 1083..." oninput="filtrarManual()" />
+      <input id="busquedaManual" type="text" placeholder="Ej: Gina, CDJ11, INV01, 1083..." oninput="filtrarManual()" />
       <div id="resultadosManual" class="search-results"></div>
+    </div>
+
+    <!-- Registrar extra / SEGIS directamente al Excel -->
+    <div class="card">
+      <details>
+        <summary>+ Registrar ración extra (SEGIS / sin datos en lista)</summary>
+        <div class="extra-form">
+          <div>
+            <label for="extraNombre">Descripción o nombre (opcional)</label>
+            <input id="extraNombre" type="text" placeholder="Ej: SEGIS - Ración extra" />
+          </div>
+          <div>
+            <label for="extraGrupo">Área / origen</label>
+            <select id="extraGrupo">
+              <option value="SEGIS" selected>SEGIS</option>
+              <option value="Apoyo / Logística">Apoyo / Logística</option>
+              <option value="Asistente sin registro">Asistente sin registro</option>
+            </select>
+          </div>
+          <button class="btn-primary" style="margin-top:4px;" onclick="registrarExtra()">Guardar ración extra</button>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -339,8 +399,11 @@
       '19 de diciembre': ['Desayuno', 'Salida Transporte']
     };
 
-    let modoActual = 'INDIVIDUAL';
+    let vistaActual = 'ESCANER';
     let asistentes = [];
+    let ultimoResumen = null;
+    let subregionSeleccionada = null;
+    let tabDetalleActual = 'FALTAN';
     let html5QrCode = null;
     let camaraActiva = false;
     let procesando = false;
@@ -358,30 +421,21 @@
       const servicioActual = servicioPreferido || selectServicio.value;
       const permitidos = SERVICIOS_POR_DIA[dia] || [];
 
-      selectServicio.innerHTML = permitidos
-        .map(s => `<option value="${s}">${s}</option>`)
-        .join('');
-
-      if (permitidos.includes(servicioActual)) {
-        selectServicio.value = servicioActual;
-      }
+      selectServicio.innerHTML = permitidos.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (permitidos.includes(servicioActual)) selectServicio.value = servicioActual;
     }
 
-    function setModo(nuevo) {
-      modoActual = nuevo;
-      document.getElementById('btnModoInd').classList.toggle('active', nuevo === 'INDIVIDUAL');
-      document.getElementById('btnModoSub').classList.toggle('active', nuevo === 'SUBREGION');
-      document.getElementById('panelContadorSub').style.display = (nuevo === 'SUBREGION') ? 'block' : 'none';
-      if (nuevo === 'SUBREGION') {
-        cargarContadorSubregiones();
-      }
+    function setVista(nueva) {
+      vistaActual = nueva;
+      document.getElementById('btnModoEsc').classList.toggle('active', nueva === 'ESCANER');
+      document.getElementById('btnModoRes').classList.toggle('active', nueva === 'RESUMEN');
+      document.getElementById('panelResumen').style.display = (nueva === 'RESUMEN') ? 'block' : 'none';
+      if (nueva === 'RESUMEN') cargarResumen();
       ocultarEstado();
     }
 
     function alCambiarFiltro() {
-      if (modoActual === 'SUBREGION') {
-        cargarContadorSubregiones();
-      }
+      if (vistaActual === 'RESUMEN') cargarResumen();
     }
 
     function mostrarEstado(tipo, titulo, mensaje) {
@@ -392,8 +446,7 @@
     }
 
     function ocultarEstado() {
-      const box = document.getElementById('estadoBox');
-      box.className = 'status-box';
+      document.getElementById('estadoBox').className = 'status-box';
     }
 
     async function cargarAsistentes() {
@@ -408,37 +461,130 @@
       }
     }
 
-    async function cargarContadorSubregiones() {
+    async function cargarResumen() {
       const dia = document.getElementById('diaEvento').value;
       const servicio = document.getElementById('servicioActivo').value;
       const resumenEl = document.getElementById('resumenNumeros');
+      const extrasEl = document.getElementById('resumenExtras');
       const badgesEl = document.getElementById('listaSubBadges');
 
-      resumenEl.textContent = 'Actualizando contador...';
+      resumenEl.textContent = 'Actualizando resumen...';
       try {
         const url = `${API_URL}?accion=resumen_subregiones&dia=${encodeURIComponent(dia)}&servicio=${encodeURIComponent(servicio)}`;
         const res = await fetch(url);
         const data = await res.json();
 
         if (!data.ok) {
-          resumenEl.textContent = data.error || 'Servicio no habilitado por subregión.';
+          resumenEl.textContent = data.error || 'No se pudo obtener el resumen.';
+          extrasEl.innerHTML = '';
           badgesEl.innerHTML = '';
+          cerrarDetalle();
           return;
         }
         renderizarResumen(data);
       } catch (err) {
-        resumenEl.textContent = 'No se pudo cargar el contador.';
+        resumenEl.textContent = 'No se pudo cargar el resumen.';
+        extrasEl.innerHTML = '';
         badgesEl.innerHTML = '';
+        cerrarDetalle();
       }
     }
 
     function renderizarResumen(data) {
+      ultimoResumen = data;
+      const faltanSub = Math.max(0, data.totalSub - data.entregadasSub);
       document.getElementById('resumenNumeros').textContent =
-        `Entregadas: ${data.entregadas}/${data.totalRaciones} raciones • Faltan: ${data.pendientes} (${data.subPendientes} subregiones pendientes)`;
+        `Subregiones: ${data.entregadasSub}/${data.totalSub} (faltan ${faltanSub}) • Total entregado: ${data.totalGeneral}`;
 
-      document.getElementById('listaSubBadges').innerHTML = data.detalle.map(s =>
-        `<span class="badge ${s.listo ? 'done' : ''}" title="${s.registro || 'Pendiente'}">${s.subregion} (${s.total})${s.listo ? ' ✓' : ''}</span>`
-      ).join('');
+      const selInv = subregionSeleccionada === '__INV__' ? 'selected' : '';
+      const selExt = subregionSeleccionada === '__EXT__' ? 'selected' : '';
+
+      document.getElementById('resumenExtras').innerHTML = `
+        <button class="badge inv ${selInv}" onclick="abrirDetalle('__INV__')">Invitados institucionales: ${data.invitadosEntregados}/${data.invitadosTotal}</button>
+        <button class="badge ext ${selExt}" onclick="abrirDetalle('__EXT__')">SEGIS / Extras: ${data.extrasEntregados}</button>
+      `;
+
+      document.getElementById('listaSubBadges').innerHTML = data.detalle.map(s => {
+        const sel = subregionSeleccionada === s.subregion ? 'selected' : '';
+        const nombreEsc = s.subregion.replace(/'/g, "\\'");
+        return `<button class="badge ${s.listo ? 'done' : ''} ${sel}" onclick="abrirDetalle('${nombreEsc}')">${s.subregion}: ${s.entregadas}/${s.total}${s.listo ? ' ✓' : ''}</button>`;
+      }).join('');
+
+      if (subregionSeleccionada) {
+        renderizarDetalle();
+      }
+    }
+
+    function obtenerObjetoDetalle(clave) {
+      if (!ultimoResumen) return null;
+      if (clave === '__INV__') return ultimoResumen.invitadosDetalle || null;
+      if (clave === '__EXT__') return ultimoResumen.extrasDetalle || null;
+      return (ultimoResumen.detalle || []).find(s => s.subregion === clave) || null;
+    }
+
+    function abrirDetalle(clave) {
+      if (subregionSeleccionada === clave) {
+        cerrarDetalle();
+        return;
+      }
+      subregionSeleccionada = clave;
+      tabDetalleActual = (clave === '__EXT__') ? 'ENTREGADOS' : 'FALTAN';
+      if (ultimoResumen) renderizarResumen(ultimoResumen);
+      document.getElementById('detalleSubregion').style.display = 'block';
+    }
+
+    function cerrarDetalle() {
+      subregionSeleccionada = null;
+      document.getElementById('detalleSubregion').style.display = 'none';
+      document.querySelectorAll('.badge.selected').forEach(el => el.classList.remove('selected'));
+    }
+
+    function setTabDetalle(tab) {
+      tabDetalleActual = tab;
+      renderizarDetalle();
+    }
+
+    function renderizarDetalle() {
+      const obj = obtenerObjetoDetalle(subregionSeleccionada);
+      if (!obj) { cerrarDetalle(); return; }
+
+      const entregados = obj.entregados || [];
+      const faltantes = obj.faltantes || [];
+
+      document.getElementById('detalleTitulo').textContent =
+        `${obj.subregion} (${entregados.length}/${obj.total})`;
+
+      const tabF = document.getElementById('tabFaltan');
+      const tabE = document.getElementById('tabEntregados');
+      tabF.textContent = `Faltan (${faltantes.length})`;
+      tabE.textContent = `Entregados (${entregados.length})`;
+      tabF.className = `sub-tab ${tabDetalleActual === 'FALTAN' ? 'active-faltan' : ''}`;
+      tabE.className = `sub-tab ${tabDetalleActual === 'ENTREGADOS' ? 'active-entreg' : ''}`;
+
+      const cont = document.getElementById('listaPersonasDetalle');
+      const lista = (tabDetalleActual === 'FALTAN') ? faltantes : entregados;
+
+      if (lista.length === 0) {
+        cont.innerHTML = `<div class="empty-msg">${tabDetalleActual === 'FALTAN' ? 'Nadie pendiente en este grupo.' : 'Aún no hay entregas registradas en este grupo.'}</div>`;
+        return;
+      }
+
+      cont.innerHTML = lista.map(p => {
+        const subInfo = [p.documento, p.municipio, (tabDetalleActual === 'ENTREGADOS' && p.hora) ? p.hora : '']
+          .filter(Boolean).join(' • ');
+        const btn = (tabDetalleActual === 'FALTAN')
+          ? `<button class="btn-mini" onclick="registrarCodigo('${p.documento.replace(/'/g, "\\'")}')">Marcar</button>`
+          : '';
+        return `
+          <div class="persona-item">
+            <div class="persona-info">
+              <strong>${p.nombre}</strong>
+              <span>${subInfo}</span>
+            </div>
+            ${btn}
+          </div>
+        `;
+      }).join('');
     }
 
     async function registrarCodigo(codigoRaw) {
@@ -447,9 +593,7 @@
       if (!codigo) return;
 
       const ahora = Date.now();
-      if (codigo === ultimoCodigo && (ahora - ultimoTiempo) < 3500) {
-        return;
-      }
+      if (codigo === ultimoCodigo && (ahora - ultimoTiempo) < 3500) return;
 
       procesando = true;
       ultimoCodigo = codigo;
@@ -461,12 +605,11 @@
       mostrarEstado('loading', 'Registrando...', `Procesando código ${codigo}`);
 
       try {
-        // Se envía como text/plain para evitar bloqueos CORS en Google Apps Script
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            modo: modoActual,
+            modo: 'INDIVIDUAL',
             documento: codigo,
             diaEvento,
             servicio
@@ -485,13 +628,51 @@
           mostrarEstado('err', data.titulo || 'Error', data.mensaje || 'No se pudo registrar.');
         }
 
-        if (data.resumen && data.resumen.ok) {
-          renderizarResumen(data.resumen);
-        } else if (modoActual === 'SUBREGION') {
-          cargarContadorSubregiones();
+        if (vistaActual === 'RESUMEN') cargarResumen();
+      } catch (err) {
+        mostrarEstado('err', 'Error de conexión', 'No se pudo conectar con el servidor. Verifica tu internet.');
+      } finally {
+        procesando = false;
+      }
+    }
+
+    async function registrarExtra() {
+      if (procesando) return;
+      procesando = true;
+
+      const diaEvento = document.getElementById('diaEvento').value;
+      const servicio = document.getElementById('servicioActivo').value;
+      const grupo = document.getElementById('extraGrupo').value;
+      const inputNombre = document.getElementById('extraNombre');
+      const etiqueta = inputNombre.value.trim() || `${grupo} - Ración extra`;
+
+      mostrarEstado('loading', 'Guardando extra...', `Registrando ${etiqueta}`);
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            modo: 'EXTRA',
+            etiqueta,
+            grupo,
+            diaEvento,
+            servicio
+          })
+        });
+
+        const data = await res.json();
+        if (data.estado === 'EXITO') {
+          mostrarEstado('ok', data.titulo, data.mensaje);
+          inputNombre.value = '';
+          if (data.resumen && data.resumen.ok && vistaActual === 'RESUMEN') {
+            renderizarResumen(data.resumen);
+          }
+        } else {
+          mostrarEstado('err', 'Error', data.mensaje || 'No se pudo guardar el registro extra.');
         }
       } catch (err) {
-        mostrarEstado('err', 'Error de conexión', 'No se pudo conectar con el servidor. Verifica tu internet y la URL de Apps Script.');
+        mostrarEstado('err', 'Error de conexión', 'No se pudo conectar con el servidor.');
       } finally {
         procesando = false;
       }
@@ -499,9 +680,7 @@
 
     async function toggleCamara() {
       const btn = document.getElementById('btnToggleCam');
-      if (!html5QrCode) {
-        html5QrCode = new Html5Qrcode('reader');
-      }
+      if (!html5QrCode) html5QrCode = new Html5Qrcode('reader');
 
       if (camaraActiva) {
         try {
@@ -509,9 +688,7 @@
           camaraActiva = false;
           btn.textContent = 'Iniciar cámara';
           btn.className = 'btn-primary';
-        } catch (err) {
-          console.error(err);
-        }
+        } catch (err) { console.error(err); }
         return;
       }
 
@@ -533,10 +710,7 @@
     function filtrarManual() {
       const q = document.getElementById('busquedaManual').value.trim().toLowerCase();
       const cont = document.getElementById('resultadosManual');
-      if (q.length < 2) {
-        cont.innerHTML = '';
-        return;
-      }
+      if (q.length < 2) { cont.innerHTML = ''; return; }
 
       const coincidencias = asistentes.filter(a =>
         a.documento.toLowerCase().includes(q) ||
